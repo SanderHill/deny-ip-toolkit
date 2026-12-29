@@ -29,5 +29,9 @@ risk reduction and user value, not by promised delivery dates.
 - [x] Publish versioned container images and reproducible release artifacts.
 - Add conditional downloads using ETag and Last-Modified metadata.
 
+## Optional interface
+
+- [x] Add a local-only web interface for analysis and explicit export choices.
+
 Ideas and contributions are welcome through
 [GitHub Issues](https://github.com/SanderHill/deny-ip-toolkit/issues).

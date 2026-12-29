@@ -219,6 +219,10 @@ weakens SSRF protection and should not be used with untrusted source URLs.
 
 ## Docker
 
+An optional browser interface is documented in [Local web interface](docs/WEB_UI.md).
+It uses the same processing engine but never applies firewall rules. The CLI and
+the existing Docker Compose service remain the default.
+
 Copy `.env.example` to `.env`, configure sources you are permitted to use, and
 optionally copy `config.example.toml` to `config/config.toml` and set
 `CONFIG_FILE=/app/config/config.toml` in `.env`. Then run:

@@ -43,7 +43,15 @@ jobs:
       - run: python -m pip install --requirement requirements-dev.txt
       - run: ruff check .
       - run: ruff format --check .
-      - run: bandit --recursive -ll deny_ip_toolkit.py output_formats.py scripts/build_release.py
+      - run: bandit --recursive -ll deny_ip_toolkit.py output_formats.py web_ui.py scripts/build_release.py
+
+  web-image:
+    name: Optional web image smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t deny-ip-toolkit:web .
+      - run: docker run --rm --entrypoint python3 deny-ip-toolkit:web /app/web_ui.py --help
 
   release-package:
     name: Release archive and installation smoke test

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deny IP Toolkit · Local workspace</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand-mark" aria-hidden="true">◈</span>
+    <div><strong>Deny IP Toolkit</strong><small>Local workspace · files stay on this machine</small></div>
+    <span class="local-badge">LOCAL ONLY</span>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">A calm way to check a noisy list</p>
+      <h1>Find overlap. Choose what stays.</h1>
+      <p>Upload permitted files or add direct HTTP(S) sources. Review duplicates and CIDR coverage before choosing an export. Nothing is applied to a firewall.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="sources-title">
+      <div class="section-heading"><span class="step">01</span><div><h2 id="sources-title">Add sources</h2><p>Text and ZIP files, plus direct links you are allowed to use.</p></div></div>
+      <div class="field-grid">
+        <label class="upload-box">Upload local files <input id="files" type="file" multiple accept=".txt,.zip,text/plain,application/zip"><small>Up to 12 sources total · 50 MiB request limit</small></label>
+        <div class="source-metadata">
+          <label>File licence or terms <input id="upload-license" type="text" maxlength="300" placeholder="e.g. CC0-1.0 or personal use"></label>
+          <label>Permitted use <input id="upload-use" type="text" maxlength="300" placeholder="Describe your intended use"></label>
+        </div>
+      </div>
+      <div class="subheading"><h3>Direct URLs</h3><button id="add-url" type="button" class="quiet">+ Add URL</button></div>
+      <div id="url-rows"></div>
+      <label class="consent"><input id="permission" type="checkbox"> I confirm I am permitted to use every source in this run.</label>
+      <button id="analyze" type="button" class="primary">Find duplicates</button>
+      <p class="muted">The server uses the CLI's download, ZIP, IP validation and safety limits. Password-protected Synology shares are not supported here.</p>
+    </section>
+
+    <section id="progress-panel" class="panel status-panel" aria-live="polite">
+      <span class="status-dot" aria-hidden="true"></span><strong id="phase">Ready to start</strong><p id="status">Add a file or URL, then find duplicates.</p>
+    </section>
+
+    <section id="analysis-panel" class="panel" hidden aria-labelledby="analysis-title">
+      <div class="section-heading"><span class="step">02</span><div><h2 id="analysis-title">Review findings</h2><p>Exact repeats, individual IPs covered by ranges, and nested CIDRs.</p></div></div>
+      <div id="metrics" class="metrics"></div>
+      <div id="provenance" class="provenance"></div>
+      <div class="finding-grid">
+        <div><h3>Exact duplicates</h3><ul id="exact-list"></ul></div>
+        <div><h3>Covered IPs</h3><ul id="covered-list"></ul></div>
+        <div><h3>Nested ranges</h3><ul id="nested-list"></ul></div>
+      </div>
+      <p class="muted">Showing at most 100 findings in each group. Download the run report for the full details after exporting.</p>
+    </section>
+
+    <section id="export-panel" class="panel" hidden aria-labelledby="export-title">
+      <div class="section-heading"><span class="step">03</span><div><h2 id="export-title">Choose an export</h2><p>Nothing is removed until you explicitly pick a mode.</p></div></div>
+      <fieldset class="mode-options"><legend>Processing mode</legend>
+        <label><input type="radio" name="mode" value="find"><span><strong>Keep all entries</strong><small>Export the analyzed list as-is.</small></span></label>
+        <label><input type="radio" name="mode" value="remove_single_ips"><span><strong>Deduplicate single IPs</strong><small>Keep a covering CIDR; remove individual IPs inside it.</small></span></label>
+        <label><input type="radio" name="mode" value="remove_ranges"><span><strong>Deduplicate ranges</strong><small>Keep listed IPs; remove a CIDR containing one.</small></span></label>
+      </fieldset>
+      <div id="range-warning" class="warning" hidden><strong>Coverage can shrink.</strong> Removing a range does not turn its other addresses into individual entries. They will no longer be blocked. <label><input id="ack-range" type="checkbox"> I understand this loss of coverage.</label></div>
+      <label class="format-field">Output format <select id="output-format">
+        <option value="text">Plain text</option><option value="csv">CSV</option><option value="json">JSON denylist</option><option value="ipset">ipset</option><option value="nftables">nftables</option><option value="synology">Synology Auto Block (individual IPv4 only)</option>
+      </select></label>
+      <button id="export" type="button" class="primary">Create export</button>
+      <div id="downloads" hidden><p id="result-summary"></p><a class="download" href="/api/download/output">Download denylist</a><a class="download secondary" href="/api/download/report">Download JSON run report</a></div>
+    </section>
+    <footer>Local-only interface · no account, cloud upload or automatic firewall changes · temporary sources expire after 30 minutes</footer>
+  </main>
+</body>
+</html>
