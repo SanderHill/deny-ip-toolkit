@@ -6,6 +6,11 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Optional loopback-only browser interface for permitted file/URL sources,
+  overlap analysis, explicit deduplication choices, exports and JSON reports.
+
 ## [0.2.0] - 2026-09-28
 
 ### Added
